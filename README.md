@@ -93,3 +93,7 @@ The Action has no dependencies and no build step: what is in `src/` is what runs
 ```bash
 node --test
 ```
+
+## Licence
+
+[MIT](LICENSE)
