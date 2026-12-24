@@ -1,0 +1,50 @@
+name: Provenix pull request check
+description: Reports package versions a pull request adds that Provenix has not approved, before an install fails.
+author: StackHouse
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  token:
+    description: A Provenix client token, the one in the repository's .npmrc. Store it as a secret (and as a Dependabot secret).
+    required: true
+  registry-url:
+    description: The URL of your Provenix registry, as in .npmrc, for example https://npm.example.com
+    required: true
+  quarantined:
+    description: >
+      What a version that is quarantined and will release on its own does to the check: "fail" (default) or "neutral".
+      Rejected, revoked, denied, unknown and still-scanning versions always fail.
+    required: false
+    default: fail
+  lockfile:
+    description: >
+      Lockfile paths to check, one per line or comma-separated. Default: every package-lock.json,
+      npm-shrinkwrap.json, yarn.lock and pnpm-lock.yaml the pull request changes.
+    required: false
+    default: ""
+  check-name:
+    description: The name of the check run.
+    required: false
+    default: Provenix
+  max-pull-requests:
+    description: On schedule or workflow_dispatch, the most open pull requests to re-check in one run.
+    required: false
+    default: "50"
+  github-token:
+    description: The token used to read the pull request and write the check run. Needs checks:write, contents:read and pull-requests:read.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  conclusion:
+    description: success, failure or neutral. On schedule, the worst of the pull requests checked.
+  added:
+    description: How many package versions the pull request adds.
+  not-passing:
+    description: How many of them an install would not get.
+
+runs:
+  using: node24
+  main: src/main.js

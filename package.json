@@ -1,0 +1,13 @@
+{
+  "name": "provenix-pr-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: reports package versions a pull request adds that Provenix has not approved.",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
